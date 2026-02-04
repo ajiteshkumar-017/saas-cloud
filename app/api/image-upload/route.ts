@@ -4,8 +4,14 @@ import {auth} from "@clerk/nextjs/server"
 import { error } from 'console';
 
 
+console.log("Cloud Name:", process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME)
+console.log("API Key:", process.env.CLOUDINARY_API_KEY ? "✓ Set" : "✗ Missing")
+console.log("API Secret:", process.env.CLOUDINARY_API_SECRET ? "✓ Set" : "✗ Missing")
+
+
+
 cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET,
     secure: true,
@@ -24,7 +30,7 @@ export async function POST(request: NextRequest) {
     }
     try {
         const formData = await request.formData();
-        const File = formData.get("Image") as File || null;
+        const File = formData.get("file") as File || null;
 
         if (!File) {
             return NextResponse.json({error: "No image provided"}, {status: 400});

@@ -15,7 +15,7 @@ const adapter = new PrismaPg({ connectionString })
 const primsa = new PrismaClient({adapter});
 
 cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET,
     secure: true,
@@ -35,20 +35,20 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({error: "Unauthorized"}, {status: 401});
     }
 
-    if(!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET){ {
+    if(!process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET){ {
         return NextResponse.json({error: "Cloudinary not configured"}, {status: 500});
     }}
 
     try {
         const formData = await request.formData();
-        const File = formData.get("Image") as File || null;
+        const File = formData.get("file") as File || null;
         const title = formData.get("title") as string || "Untitled";
         const description = formData.get("description") as string || "No Description";
         const OriginalSize = formData.get("originalSize") as string;
 
 
         if (!File) {
-            return NextResponse.json({error: "No image provided"}, {status: 400});
+            return NextResponse.json({error: "No video provided"}, {status: 400});
         }
 
         const bytes = await File.arrayBuffer();
